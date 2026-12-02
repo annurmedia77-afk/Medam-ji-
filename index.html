@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Letter For Madam</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #ff83b8;
+  --gold: #e8c98b;
+  --white: #fff5fa;
+}
+
+body {
+  background: #100916;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 15%, #702e6533, transparent 35%),
+    radial-gradient(circle at 85% 80%, #5c2b8033, transparent 35%);
+  z-index: -2;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  bottom: -30px;
+  color: #ff8cbd;
+  opacity: .5;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  width: 92%;
+  max-width: 1050px;
+  margin: auto;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+}
+
+.logo {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.nav-text {
+  color: #c9b4c9;
+  font-size: 11px;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px 15px;
+}
+
+.tag {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 11vw, 115px);
+  font-weight: 500;
+  line-height: 1;
+  background: linear-gradient(120deg, white, #ffafd1, #e8c98b);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 550px;
+  color: #c9b8c9;
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 28px;
+}
+
+.heart {
+  font-size: 48px;
+  color: var(--pink);
+  margin: 35px 0;
+  filter: drop-shadow(0 0 15px #ff83b8);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.2); }
+}
+
+.primary-btn {
+  border: 0;
+  padding: 15px 35px;
+  border-radius: 50px;
+  background: linear-gradient(120deg, #f6d69b, #ff9fc8);
+  color: #251426;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px #ff83b866;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 7vw, 65px);
+  color: #ffe0ed;
+  font-weight: 500;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #bdaabd;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.glass-card {
+  margin: 40px auto 0;
+  max-width: 750px;
+  padding: clamp(25px, 6vw, 55px);
+  border: 1px solid #e8c98b44;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #ffffff12, #ffffff03);
+  box-shadow: 0 25px 80px #0005;
+  backdrop-filter: blur(15px);
+}
+
+.glass-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 38px;
+  margin-bottom: 25px;
+  font-weight: 500;
+}
+
+.glass-card p {
+  color: #e2d3e3;
+  line-height: 2.2;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.signature {
+  color: var(--pink);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  margin-top: 30px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 45px;
+}
+
+.memory {
+  padding: 30px 20px;
+  text-align: center;
+  border: 1px solid #ffffff20;
+  background: #ffffff08;
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.memory:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+.memory .emoji {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.memory h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.memory p {
+  color: #c9b8c9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.proposal {
+  text-align: center;
+  padding: 100px 15px;
+}
+
+.proposal h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 8vw, 75px);
+  font-weight: 500;
+  color: #ffe0ed;
+}
+
+.proposal p {
+  color: #c9b8c9;
+  font-size: 13px;
+  margin: 20px auto;
+  line-height: 2;
+  max-width: 500px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.choice {
+  min-width: 180px;
+  padding: 16px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.yes {
+  border: none;
+  color: #251426;
+  background: linear-gradient(120deg, #ff9fc8, #f6d69b);
+}
+
+.later {
+  background: transparent;
+  color: white;
+  border: 1px solid #ffffff55;
+}
+
+.choice:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #0005;
+}
+
+#response {
+  margin: 30px auto 0;
+  min-height: 65px;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  line-height: 1.5;
+}
+
+footer {
+  padding: 35px 10px;
+  text-align: center;
+  color: #947e97;
+  font-size: 11px;
+  letter-spacing: 2px;
+  border-top: 1px solid #ffffff15;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .8s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 650px) {
+  .memory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 75vh;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .choice {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="container">
+
+<nav>
+  <div class="logo">A SPECIAL LETTER</div>
+  <div class="nav-text">Made With Respect ♡</div>
+</nav>
+
+<section class="hero">
+  <div class="tag">A LITTLE SURPRISE FOR YOU</div>
+
+  <h1>Dear Madam</h1>
+
+  <p>
+    Sometimes, the most beautiful feelings are the hardest
+    to express. Today, I decided to put mine into words.
+  </p>
+
+  <div class="heart">♡</div>
+
+  <button class="primary-btn" onclick="openLetter()">
+    Discover Your Surprise
+  </button>
+</section>
+
+<section class="section reveal" id="letter">
+  <h2 class="section-title">A Letter From The Heart</h2>
+
+  <p class="section-subtitle">
+    A few sincere words, written with care.
+  </p>
+
+  <div class="glass-card">
+    <h2>Dear Madam ji,</h2>
+
+    <p>
+      I have something special that I wanted to share
+      with you for a little while.
+    </p>
+
+    <p>
+      Sometimes, a person becomes special without even
+      realizing it. A simple conversation, a little smile,
+      or a small moment can make an ordinary day memorable.
+    </p>
+
+    <p>
+      I genuinely admire you, and I wanted to express
+      that feeling in a simple and respectful way.
+    </p>
+
+    <p>
+      I am not expecting a perfect answer. I only wanted
+      to be honest about my feelings.
+    </p>
+
+    <p>
+      Whatever you feel, your choice will always be
+      respected. There is no pressure and no obligation.
+    </p>
+
+    <div class="signature">With Respect, ♡</div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <h2 class="section-title">A Few Beautiful Thoughts</h2>
+
+  <p class="section-subtitle">
+    Some feelings are better expressed through little words.
+  </p>
+
+  <div class="memory-grid">
+
+    <div class="memory">
+      <div class="emoji">✨</div>
+      <h3>Admiration</h3>
+      <p>
+        Some people naturally leave a beautiful impression.
+      </p>
+    </div>
+
+    <div class="memory">
+      <div class="emoji">🌸</div>
+      <h3>Respect</h3>
+      <p>
+        Genuine feelings should always come with respect.
+      </p>
+    </div>
+
+    <div class="memory">
+      <div class="emoji">💫</div>
+      <h3>Honesty</h3>
+      <p>
+        A sincere feeling deserves honest words.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="proposal reveal">
+  <div class="tag">ONE LITTLE QUESTION</div>
+
+  <h2>Would You Give This<br>Feeling A Chance?</h2>
+
+  <p>
+    There is no right or wrong answer.
+    Please choose what genuinely feels right to you.
+    Your decision will always be respected.
+  </p>
+
+  <div class="buttons">
+    <button class="choice yes" onclick="chooseAnswer('YES')">
+      YES ♡
+    </button>
+
+    <button class="choice later" onclick="chooseAnswer('MAYBE LATER')">
+      MAYBE LATER
+    </button>
+  </div>
+
+  <div id="response"></div>
+</section>
+
+</div>
+
+<footer>
+  CREATED WITH SINCERITY · A SPECIAL MESSAGE FOR MADAM
+</footer>
+
+<script>
+function openLetter() {
+  document.getElementById("letter").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function chooseAnswer(answer) {
+  const response = document.getElementById("response");
+
+  if (answer === "YES") {
+    response.innerHTML =
+      "Thank you for your beautiful answer. ♡<br>Your choice means a lot.";
+  } else {
+    response.innerHTML =
+      "Of course. Take all the time you need.<br>Your decision is respected. ♡";
+  }
+
+  response.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+// Reveal animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// Floating particles
+for (let i = 0; i < 25; i++) {
+  const particle = document.createElement("div");
+
+  particle.className = "particle";
+  particle.innerHTML = Math.random() > 0.5 ? "♡" : "✦";
+
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDuration = (8 + Math.random() * 12) + "s";
+  particle.style.animationDelay = Math.random() * 10 + "s";
+  particle.style.fontSize = (12 + Math.random() * 20) + "px";
+
+  document.getElementById("particles").appendChild(particle);
+}
+</script>
+
+</body>
+</html>
